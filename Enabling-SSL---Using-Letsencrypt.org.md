@@ -1,0 +1,32 @@
+1. Get the SSL certificate from [Letsencrypt.org](https://letsencrypt.org) using [Certbot](https://certbot.eff.org/) . Chose my website is running "None of the above" on "[Whatever your OS is]". The direct link for Ubuntu instructions is `https://certbot.eff.org/lets-encrypt/ubuntufocal-other.html`. Follow the instructions to receive and install the SSL certificate on the server.
+
+2. Once installed the certs will be in `/etc/letsencrypt/live/[domain]/`. Where `[domain]` is your chosen domain, to host the application.
+
+3. Add the scripts to stop and start Monkshu in `/etc/letsencrypt/renewal-hooks/pre` and `/etc/letsencrypt/renewal-hooks/post`. Usually these scripts are just one command each - `systemctl start|stop monkshu`, where pre would be the stop command, and post would be the start command.
+
+4. Export the certificate to pfx format using this command, select a password when prompted `openssl pkcs12 -inkey privkey.pem -in cert.pem -export -out cert.pfx`.
+
+5. Make the certificate readable by all using - `chmod 644 /etc/letsencrypt/live/[domain]/cert.pfx` and `chmod 0755 /etc/letsencrypt/{live,archive}`
+
+6. Modify the HTTP server to listen on 443 and setup the pfx file in `[monkshu_path]/frontend/server/conf/httpd.conf` in frontend to match below.
+```
+"port": 443,
+"ssl": true,
+"pfxPath": "<path to PFX (.key) File>",
+"pfxPassphrase": "<passphrase for the pfx file>"
+```
+
+7. Modify the API server for HTTPS and setup the pfx file in `[monkshu_path]/backend/server/conf/httpd.conf` in backend to match below. There is no need to change the standard backend API port. 
+```
+"ssl": true,
+"pfxPath": "<path to PFX (.key) File>",
+"pfxPassphrase": "<passphrase for the pfx file>"
+```
+
+8. If needed setup a second Monkshu (frontend only) instance with a redirect from HTTP to HTTPS.
+
+9. Ensure the backend and frontend URLs coded into the application match the domain and HTTPS.
+
+10. Restart the server, usually via `sudo systemctl restart monkshu`.
+
+11. Test by opening a web browser URL to your application - `https://[domain]/`.

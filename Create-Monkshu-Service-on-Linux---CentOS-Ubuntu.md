@@ -31,18 +31,18 @@ monkshu.service - Monkshu service
       Tasks: 31 (limit: 1137)
      Memory: 26.9M
      CGroup: /system.slice/monkshu.service
-             ├─29309 node /home/xbin/crashguard/crashguard.js
-             ├─29326 /bin/bash /home/xbin/monkshu/frontend/server/server.sh
-             ├─29327 /bin/bash /home/xbin/monkshu/backend/server/server.sh
-             ├─29332 node /home/xbin/monkshu/frontend/server/server.js
-             └─29333 node /home/xbin/monkshu/backend/server/server.js
+             ├─29309 node /home/myapp/crashguard/crashguard.js
+             ├─29326 /bin/bash /home/myapp/monkshu/frontend/server/server.sh
+             ├─29327 /bin/bash /home/myapp/monkshu/backend/server/server.sh
+             ├─29332 node /home/myapp/monkshu/frontend/server/server.js
+             └─29333 node /home/myapp/monkshu/backend/server/server.js
 
-Feb 10 05:04:19 xbin systemd[1]: Started Monkshu service.
-Feb 10 05:04:19 xbin env[29309]: / /
-Feb 10 05:04:19 xbin env[29309]: Starting...
-Feb 10 05:04:19 xbin env[29309]: Initializing the logs.
-Feb 10 05:04:19 xbin env[29309]: Starting...
-Feb 10 05:04:19 xbin env[29309]: Initializing the logs.
-Feb 10 05:04:19 xbin env[29309]: Server started on 0.0.0.0:443
-Feb 10 05:04:19 xbin env[29309]: Server started on 0.0.0.0:9090
+Feb 10 05:04:19 myapp systemd[1]: Started Monkshu service.
+Feb 10 05:04:19 myapp env[29309]: / /
+Feb 10 05:04:19 myapp env[29309]: Starting...
+Feb 10 05:04:19 myapp env[29309]: Initializing the logs.
+Feb 10 05:04:19 myapp env[29309]: Starting...
+Feb 10 05:04:19 myapp env[29309]: Initializing the logs.
+Feb 10 05:04:19 myapp env[29309]: Server started on 0.0.0.0:443
+Feb 10 05:04:19 myapp env[29309]: Server started on 0.0.0.0:9090
 ```

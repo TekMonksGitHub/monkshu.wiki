@@ -2,7 +2,7 @@
 
 2. Once installed the certs will be in `/etc/letsencrypt/live/[domain]/`. Where `[domain]` is your chosen domain, to host the application.
 
-3. Modify and add the scripts `preLetsEncrypt.sh` and `postLetsEncrypt.sh` Monkshu in `/etc/letsencrypt/renewal-hooks/pre` and `/etc/letsencrypt/renewal-hooks/post`, respectively. These ensure that Monshu picks up the renewed certificates properly.
+3. Modify and add the scripts `[monkshu]/preLetsEncrypt.sh` and `[monkshu]/postLetsEncrypt.sh` Monkshu in `/etc/letsencrypt/renewal-hooks/pre` and `/etc/letsencrypt/renewal-hooks/post`, respectively. These ensure that Monshu picks up the renewed certificates properly.
 
 4. Setup a cron job to auto-renew the SSL certificate using certbot. Open crontab for editing via `crontab -e` and then add this entry to run certbot renewal everyday - `0 3 * * * /usr/bin/certbot renew`.
 

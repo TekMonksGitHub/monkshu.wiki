@@ -6,29 +6,27 @@
 
 4. Setup a cron job to auto-renew the SSL certificate using certbot. Open crontab for editing via `crontab -e` and then add this entry to run certbot renewal everyday - `0 3 * * * /usr/bin/certbot renew`.
 
-5. Export the certificate to pfx format using this command, select a password when prompted `openssl pkcs12 -inkey privkey.pem -in cert.pem -export -out cert.pfx`.
+5. Make the certificate readable by all using - `chmod 0755 /etc/letsencrypt/{live,archive}`
 
-6. Make the certificate readable by all using - `chmod 644 /etc/letsencrypt/live/[domain]/cert.pfx` and `chmod 0755 /etc/letsencrypt/{live,archive}`
-
-7. Modify the HTTP server to listen on 443 and setup the pfx file in `[monkshu_path]/frontend/server/conf/httpd.conf` in frontend to match below.
+6. Modify the HTTP server to listen on 443 and setup the pfx file in `[monkshu_path]/frontend/server/conf/httpd.conf` in frontend to match below.
 ```
 "port": 443,
 "ssl": true,
-"pfxPath": "<path to PFX (.key) File>",
-"pfxPassphrase": "<passphrase for the pfx file>"
+"sslKeyFile":"/etc/letsencrypt/live/[your domain]/privkey.pem",
+"sslCertFile":"/etc/letsencrypt/live/[your domain]/fullchain.pem",
 ```
 
-8. Modify the API server for HTTPS and setup the pfx file in `[monkshu_path]/backend/server/conf/httpd.conf` in backend to match below. There is no need to change the standard backend API port. 
+7. Modify the API server for HTTPS and setup the pfx file in `[monkshu_path]/backend/server/conf/httpd.conf` in backend to match below. There is no need to change the standard backend API port. 
 ```
 "ssl": true,
-"pfxPath": "<path to PFX (.key) File>",
-"pfxPassphrase": "<passphrase for the pfx file>"
+"sslKeyFile":"/etc/letsencrypt/live/[your domain]/privkey.pem",
+"sslCertFile":"/etc/letsencrypt/live/[your domain]/fullchain.pem",
 ```
 
-9. If needed setup a second Monkshu (frontend only) instance with a redirect from HTTP to HTTPS.
+8. If needed setup a second Monkshu (frontend only) instance with a redirect from HTTP to HTTPS.
 
-10. Ensure the backend and frontend URLs coded into the application match the domain and HTTPS.
+9. Ensure the backend and frontend URLs coded into the application match the domain and HTTPS.
 
-11. Restart the server, usually via `sudo systemctl restart monkshu`.
+10. Restart the server, usually via `sudo systemctl restart monkshu`.
 
 12. Test by opening a web browser URL to your application - `https://[domain]/`.

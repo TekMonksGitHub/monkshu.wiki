@@ -19,14 +19,14 @@ The various params are explained below
 ### {{{app}}}
 This automatically expands to the name of the application. It can be left as is. For example if `<the app>` is `myNextApp` then the full URL to the API would be `http|s://<hostname>:<port>/apps/myNextApp/login`. Here the scheme `http|s` and the `hostname` and `port` are as defined in the backend API server's configuration. This is defined in the file `backend/server/conf/httpd.json`.
 
-## keys
+### keys
 These are the API keys approved to call the API. It can be multiple keys, separated by a comma. If the key-value contains a comma, then two commas can be used to escape it. The incoming request must contain a header with the name either `x-api-key` or `org_monkshu_apikey` whose value is one of the keys expected by the API.
 
 Since multiple keys can be specified, each external client can be provided an independent key to the API. Further, if we want to ban a certain client, that particular key can be removed from the approved set of keys for the API.
 
 This allows for subscription control - that is who can call which APIs.
 
-## needsToken
+### needsToken
 This clause implies that calling the given API needs a valid JWT token. Further, this value can be used to enforce the `sub` clause of the claims section. For example, if we write `needsToken=true` then it means any valid JWT token is acceptable. This can be used to enforce, for example, that the user is logged in, but it can't discriminate the role of the user. To enforce roles, we can modify this to - `needsToken=admin`. This will now imply that the `sub` clause of the JWT token is carrying the role of `admin`. So only those who have a valid JWT token, with the role of `admin` would be allowed to call the API in this case.
 
 

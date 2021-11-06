@@ -129,3 +129,23 @@ Here the login API sets the `sub` to a role, from the response, if the `flag` fi
 ```
 
 Now when the `updateUserByAdmin` API is called, the `needsToken` clause which is set to `admin` will ensure that only users who were previously authenticated as under the `admin` role will be allowed to call this API.
+
+
+### Ensure user-id in API call matches the ID of the authenticated user
+#### Requirement
+This is a common scenario where we need to ensure the users are calling backend APIs and not modifying other users' accounts. This is a claims enforcement scenario - that is, the user ID which is encoded in the request matches the user ID which was used to authenticate. 
+
+#### Solution
+(1) Encode the login API to send back the user ID as part of the JWT claims token. This ensures that on successful login, the user ID gets added to the claims, and gets signed by the server. This ensures that the user can't modify the user ID encoded in the token's claims section.
+
+(2) Add in a `checkClaims` clause with the field name matching the field name in the request which carries the user ID. The same field name must have been used in step 1 as well.
+
+(3) When the server encounters this `checkClaims` clause, it will enforce that the value of the user ID field in the request is exactly the same as the value of the user ID encoded into the JWT token. Since the token can't be modified by the user (as it is signed by the server) and was set on successful login, this ensures the user ID in the request is correct. 
+
+#### Example
+```
+"/apps/{{app}}/login" : "/apis/login.js?keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=false&addsToken=sub:{{{role}}},flag:{{{result}}},id:{{{id}}}",
+"/apps/{{app}}/updateUser" : "/apis/updateUser.js?keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=user&checkClaims=id",
+```
+
+Here the first API `login` adds in a JWT claim of `id` into the JWT token on successful login. The `updateUser` API declares a `checkClaims` of ID using the field `id`. This then instructs the JWT token manager to enforce, that the signed token's `id` claim must match the value of the `id` field of the JSON request. If this check fails, then reject this request as a security error.

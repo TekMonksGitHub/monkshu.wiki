@@ -27,7 +27,7 @@ Since multiple keys can be specified, each external client can be provided an in
 This allows for subscription control - that is who can call which APIs.
 
 ### needsToken
-This clause implies that calling the given API needs a valid JWT token. Further, this value can be used to enforce the `sub` clause of the claims section. For example, if we write `needsToken=true` then it means any valid JWT token is acceptable. This can be used to enforce, for example, that the user is logged in, but it can't discriminate the role of the user. To enforce roles, we can modify this to - `needsToken=admin`. This will now imply that the `sub` clause of the JWT token payload (claims) must be carrying the role of `admin`. So only those who have a valid JWT token, with the role of `admin` would be allowed to call the API in this case.
+This clause implies that calling the given API needs a valid JWT token. Further, this value can be used to enforce the `sub` clause of the claims section. For example, if we write `needsToken=true` then it means any valid JWT token is acceptable. This can be used to enforce, for example, that the user is logged in, but it can't discriminate the role of the user. To enforce roles, we can modify this to - `needsToken=admin,user`. This will now imply that the `sub` clause of the JWT token payload (claims) must be carrying the role of `admin` or `user`. So only those who have a valid JWT token, with the role of `admin` or `user` would be allowed to call the API in this case.
 
 If `needsToken` is omitted or set to `false` then it implies the API can be called by anyone and doesn't need any JWT token security enforcement.
 

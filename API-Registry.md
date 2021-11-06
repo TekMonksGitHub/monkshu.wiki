@@ -70,3 +70,33 @@ Usually the use of this field not required, unless the APIs can't be exposed ove
 
 ### get
 This field can be set to `true` or `false`. If set to `true` then the API is a GET request API, else it is a POST request API. If this field is omitted, then the API would be a POST request API, by default. The APIs themselves always receive requests in Javascript object format (parsed JSON object), and must always respond in Javascript object format as well, regardless of whether they are GET or POST APIs.
+
+## Cookbooks
+
+### API Keys
+#### Requirement
+There is a need to control who can call the APIs, and organizations that can call the APIs should have their own set of authorizations. There is also a need to independently authorize them or deauthorize them from calling the APIs.
+
+#### Solution
+(1) For each authorized organization create an independent API key.
+(2) Pass them the key and advise them to keep it secure.
+(3) In the keys clause of the API registry add their keys to authorize them.
+(4) From the keys clause of the API registry remove their keys to deauthorize them.
+
+#### Example
+```
+"/apps/{{app}}/keyedAPI" : "/apis/login.js?keys=xqwiwt98198hjief,8923ydewjidw83428,4wlxj5jwr79205,LFAkZ8Gdekc8ddJ5KOvo"
+```
+This example shows 4 independent keys which can be passed to four different organizations to call the API. They 4 keys are 
+```
+xqwiwt98198hjief
+8923ydewjidw83428
+4wlxj5jwr79205
+LFAkZ8Gdekc8ddJ5KOvo
+```
+
+To deauthorize simply delete the key. For example, 
+```
+"/apps/{{app}}/keyedAPI" : "/apis/login.js?keys=8923ydewjidw83428,4wlxj5jwr79205,LFAkZ8Gdekc8ddJ5KOvo"
+```
+Now the organization with the key `xqwiwt98198hjief` can no longer call the API.

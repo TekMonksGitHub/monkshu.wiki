@@ -67,5 +67,4 @@ The caller must send the request in this format, where the actual JSON payload i
 Usually the use of this field not required, unless the APIs can't be exposed over an HTTPS channel. 
 
 ### get
-This field can be set to `true` or `false`. If set to `true` then the API is a GET request API, else it is a POST request API. If this field is omitted, then the API would be a POST request API, by default.
-
+This field can be set to `true` or `false`. If set to `true` then the API is a GET request API, else it is a POST request API. If this field is omitted, then the API would be a POST request API, by default. The APIs themselves always receive requests in Javascript object format (parsed JSON object), and must always respond in Javascript object format as well, regardless of whether they are GET or POST APIs.

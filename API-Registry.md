@@ -40,3 +40,17 @@ This clause implies if the API is successful then add a new JWT token with three
 To check if the API succeeded or failed, the `flag` field of the response will be used and its value must be a boolean. The value of this field would be picked only from the result field of the JSON response. Thus, if the result is `true` then the JWT token would be added with these claims, else it would not be. The `flag` itself is also added as a claim to the token, in addition to being a check on whether or not the API succeeded. 
 
 The flexibility of the `addsToken` clause allows us to declaratively secure users, generate tokens only when APIs succeed, and add a user's ID and roles as claims into the token itself for enforcement later. If used correctly, this frees up the APIs from having to ever enforce security, reducing security errors and issues later. 
+
+### checkClaims
+This clause allows the JWT manager of the server to enforce claims. For example, if a user is modifying his profile, we need to ensure that the ID of the profile he is modifying is actually the same ID he logged in with. With Monkshu this is quite easy using the combination of `addsToken` and `checkClaims` clauses. For example, consider the following two API declarations
+
+```
+"/apps/{{app}}/login" : "/apis/login.js?keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=false&addsToken=sub:{{{role}}},flag:{{{result}}},id:{{{id}}}",
+"/updateUser" : "/services/addUser.js?encrypted=true&keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=admin&checkClaims=id",
+```
+
+Here the first API `login` adds in a JWT claim of ID into the JWT token on successful login. The `updateUser` API declares a `checkClaims` of ID using the field `id`. This then instructs the JWT token manager to enforce, that the signed token's `id` claim must match the value of the `id` field of the JSON request. If this check fails, then reject this request as a security error.
+
+This ensures that the `updateUser` API is only ever called when the ID of the user coming inside the request matches the value of the ID in the JWT token's claims. Since a JWT token is a signed token, its claims can't be fudged by the user, thus ensuring the APIs are automatically secured against any ID injection attacks, and that the API can trust the ID in the JSON request as being from the same user who logged in with the same ID.
+
+This simplifies the development of APIs and offloads security enforcement to the server's JWT manager so that API authors can concentrate on the logic of the API and not have to worry about security and security enforcements. 

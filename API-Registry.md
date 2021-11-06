@@ -29,4 +29,14 @@ This allows for subscription control - that is who can call which APIs.
 ### needsToken
 This clause implies that calling the given API needs a valid JWT token. Further, this value can be used to enforce the `sub` clause of the claims section. For example, if we write `needsToken=true` then it means any valid JWT token is acceptable. This can be used to enforce, for example, that the user is logged in, but it can't discriminate the role of the user. To enforce roles, we can modify this to - `needsToken=admin`. This will now imply that the `sub` clause of the JWT token payload (claims) must be carrying the role of `admin`. So only those who have a valid JWT token, with the role of `admin` would be allowed to call the API in this case.
 
+### addsToken
+This clause implies that the API being called adds a new JWT token in response if it is successful. This is typically the case for login APIs. 
+They would generate JWT tokens if the login is successful. Monkshu server can automatically handle both generation and enforcement of such JWT tokens using the API Registry. There is no need for the APIs to worry about security or JWT tokens. `addsToken` can be used to add other claims to the token as well, which can be enforced later, automatically, using the `checkClaims` clause. An example of the `addsToken` clause is shown below
+```
+addsToken=sub:{{{role}}},flag:{{{result}}},id:{{{id}}}
+```
+This clause implies if the API is successful then add a new JWT token with three claims - the first one being standard subject clause, that is `sub` and this would be the role of the user. The value of the role is a variable since it is coded in mustache format. The value of this variable would be picked from the JSON response field `role`, or failing that, the JSON request field `role`. Similarly, a private claim of ID will be added. 
 
+To check if the API succeeded or failed, the `flag` field of the response will be used and its value must be a boolean. The value of this field would be picked only from the result field of the JSON response. Thus, if the result is `true` then the JWT token would be added with these claims, else it would not be. The `flag` itself is also added as a claim to the token, in addition to being a check on whether or not the API succeeded. 
+
+The flexibility of the `addsToken` clause allows us to declaratively secure users, generate tokens only when APIs succeed, and add a user's ID and roles as claims into the token itself for enforcement later. This frees up the APIs from having to ever care about security, reducing security errors and issues later. 

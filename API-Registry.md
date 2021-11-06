@@ -46,7 +46,7 @@ This clause allows the JWT manager of the server to enforce claims. For example,
 
 ```
 "/apps/{{app}}/login" : "/apis/login.js?keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=false&addsToken=sub:{{{role}}},flag:{{{result}}},id:{{{id}}}",
-"/updateUser" : "/services/addUser.js?encrypted=true&keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=admin&checkClaims=id",
+"/apps/{{app}}/updateUser" : "/apis/addUser.js?encrypted=true&keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=admin&checkClaims=id",
 ```
 
 Here the first API `login` adds in a JWT claim of ID into the JWT token on successful login. The `updateUser` API declares a `checkClaims` of ID using the field `id`. This then instructs the JWT token manager to enforce, that the signed token's `id` claim must match the value of the `id` field of the JSON request. If this check fails, then reject this request as a security error.

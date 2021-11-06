@@ -39,4 +39,4 @@ This clause implies if the API is successful then add a new JWT token with three
 
 To check if the API succeeded or failed, the `flag` field of the response will be used and its value must be a boolean. The value of this field would be picked only from the result field of the JSON response. Thus, if the result is `true` then the JWT token would be added with these claims, else it would not be. The `flag` itself is also added as a claim to the token, in addition to being a check on whether or not the API succeeded. 
 
-The flexibility of the `addsToken` clause allows us to declaratively secure users, generate tokens only when APIs succeed, and add a user's ID and roles as claims into the token itself for enforcement later. This frees up the APIs from having to ever care about security, reducing security errors and issues later. 
+The flexibility of the `addsToken` clause allows us to declaratively secure users, generate tokens only when APIs succeed, and add a user's ID and roles as claims into the token itself for enforcement later. If used correctly, this frees up the APIs from having to ever enforce security, reducing security errors and issues later. 

@@ -79,8 +79,11 @@ There is a need to control who can call the APIs, and organizations that can cal
 
 #### Solution
 (1) For each authorized organization create an independent API key.  
+
 (2) Pass them the key and advise them to keep it secure.  
+
 (3) In the keys clause of the API registry add their keys to authorize them.  
+
 (4) From the keys clause of the API registry remove their keys to deauthorize them.
 
 #### Example
@@ -108,8 +111,11 @@ There is a requirement that only the `admin` can call admin APIs.
 
 #### Solution
 (1) Add in an `addsToken` clause to the login API which sets the subject (`sub`) field to the user who just logged in.  
+
 (2) Also add in a clause for `flag` which is matched to the boolean field in the response which indicates a successful login.  
+
 (3) Ensure that the login API returns a matching field in its response JSON with the role and a success flag field.  
+
 (4) Now for the API which needs to be secured, add in a `needsToken` clause matching the role or roles which should be able to call it.
 
 #### Example
@@ -136,9 +142,9 @@ Now when the `updateUserByAdmin` API is called, the `needsToken` clause which is
 This is a common scenario where we need to ensure the users are calling backend APIs and not modifying other users' accounts. This is a claims enforcement scenario - that is, the user ID which is encoded in the request matches the user ID which was used to authenticate. 
 
 #### Solution
-(1) Encode the login API to send back the user ID as part of the JWT claims token. This ensures that on successful login, the user ID gets added to the claims, and gets signed by the server. This ensures that the user can't modify the user ID encoded in the token's claims section.
+(1) Encode the login API to send back the user ID as part of the JWT claims token. This ensures that on successful login, the user ID gets added to the claims, and gets signed by the server. This ensures that the user can't modify the user ID encoded in the token's claims section.  
 
-(2) Add in a `checkClaims` clause with the field name matching the field name in the request which carries the user ID. The same field name must have been used in step 1 as well.
+(2) Add in a `checkClaims` clause with the field name matching the field name in the request which carries the user ID. The same field name must have been used in step 1 as well.  
 
 (3) When the server encounters this `checkClaims` clause, it will enforce that the value of the user ID field in the request is exactly the same as the value of the user ID encoded into the JWT token. Since the token can't be modified by the user (as it is signed by the server) and was set on successful login, this ensures the user ID in the request is correct. 
 

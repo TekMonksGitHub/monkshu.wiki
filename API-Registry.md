@@ -164,7 +164,8 @@ Here the first API `login` adds in a JWT claim of `id` into the JWT token on suc
 In this scenario the requirement is that the JSON payload must be encrypted independently of the transport. 
 
 #### Solution
-(1) Set the `encrypted` filed in the API declaration to be `true`. 
+(1) Set the `encrypted` filed in the API declaration to be `true`.   
+
 (2) Share the cryptographic key as a shared secret between the server and the API clients.
 
 #### Example

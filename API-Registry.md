@@ -29,6 +29,8 @@ This allows for subscription control - that is who can call which APIs.
 ### needsToken
 This clause implies that calling the given API needs a valid JWT token. Further, this value can be used to enforce the `sub` clause of the claims section. For example, if we write `needsToken=true` then it means any valid JWT token is acceptable. This can be used to enforce, for example, that the user is logged in, but it can't discriminate the role of the user. To enforce roles, we can modify this to - `needsToken=admin`. This will now imply that the `sub` clause of the JWT token payload (claims) must be carrying the role of `admin`. So only those who have a valid JWT token, with the role of `admin` would be allowed to call the API in this case.
 
+If `needsToken` is omitted or set to `false` then it implies the API can be called by anyone and doesn't need any JWT token security enforcement.
+
 ### addsToken
 This clause implies that the API being called adds a new JWT token in response if it is successful. This is typically the case for login APIs. 
 They would generate JWT tokens if the login is successful. Monkshu server can automatically handle both generation and enforcement of such JWT tokens using the API Registry. There is no need for the APIs to worry about security or JWT tokens. `addsToken` can be used to add other claims to the token as well, which can be enforced later, automatically, using the `checkClaims` clause. An example of the `addsToken` clause is shown below

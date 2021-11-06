@@ -78,9 +78,9 @@ This field can be set to `true` or `false`. If set to `true` then the API is a G
 There is a need to control who can call the APIs, and organizations that can call the APIs should have their own set of authorizations. There is also a need to independently authorize them or deauthorize them from calling the APIs.
 
 #### Solution
-(1) For each authorized organization create an independent API key.
-(2) Pass them the key and advise them to keep it secure.
-(3) In the keys clause of the API registry add their keys to authorize them.
+(1) For each authorized organization create an independent API key.  
+(2) Pass them the key and advise them to keep it secure.  
+(3) In the keys clause of the API registry add their keys to authorize them.  
 (4) From the keys clause of the API registry remove their keys to deauthorize them.
 
 #### Example
@@ -100,3 +100,32 @@ To deauthorize simply delete the key. For example,
 "/apps/{{app}}/keyedAPI" : "/apis/login.js?keys=8923ydewjidw83428,4wlxj5jwr79205,LFAkZ8Gdekc8ddJ5KOvo"
 ```
 Now the organization with the key `xqwiwt98198hjief` can no longer call the API.
+
+
+### Securing the APIs by role
+#### Requirement
+There is a requirement that only the `admin` can call admin APIs. 
+
+#### Solution
+(1) Add in an `addsToken` clause to the login API which sets the subject (`sub`) field to the user who just logged in.  
+(2) Also add in a clause for `flag` which is matched to the boolean field in the response which indicates a successful login.  
+(3) Ensure that the login API returns a matching field in its response JSON with the role and a success flag field.  
+(4) Now for the API which needs to be secured, add in a `needsToken` clause matching the role or roles which should be able to call it.
+
+#### Example
+```
+"/apps/{{app}}/login" : "/apis/login.js?keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=false&addsToken=sub:{{{role}}},flag:{{{result}}},id:{{{id}}}",
+"/apps/{{app}}/updateUserByAdmin" : "/apis/updateUser.js?keys=xqwiwt98198hjief8923ydewjidw834284wlxj5jwr79205&needsToken=admin",
+```
+
+Here the login API sets the `sub` to a role, from the response, if the `flag` field is true in the response. For example, if the response was as below, then the `sub` would be set to `admin` since the `result` field is `true`.
+
+```
+{
+    result: true,
+    id: "admin@tekmonks.com",
+    role: "admin"
+}
+```
+
+Now when the `updateUserByAdmin` API is called, the `needsToken` clause which is set to `admin` will ensure that only users who were previously authenticated as under the `admin` role will be allowed to call this API.

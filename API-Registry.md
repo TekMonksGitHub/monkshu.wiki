@@ -55,18 +55,20 @@ Here the first API `login` adds in a JWT claim of ID into the JWT token on succe
 
 This ensures that the `updateUser` API is only ever called when the ID of the user coming inside the request matches the value of the ID in the JWT token's claims. Since a JWT token is a signed token, its claims can't be fudged by the user, thus ensuring the APIs are automatically secured against any ID injection attacks, and that the API can trust the ID in the JSON request as being from the same user who logged in with the same ID.
 
-This simplifies the development of APIs and offloads security enforcement to the server's JWT manager so that API authors can concentrate on the logic of the API and not have to worry about security and security enforcements. 
+This simplifies the development of APIs and offloads security enforcement to the server's JWT manager so that API authors can concentrate on the logic of the API and not have to worry about security and security enforcement. 
 
 ### encrypted
-This field if set to `true` will encrypt the JSON payload using AES-256 algorithm. Both the request and response will be encrypted. The key will be a shared key, whose value is stored in the `backend/server/conf/crypt.json` file. The incoming request and response format will be as follows
+If this field is set to `true` will encrypt the JSON payload using the AES-256 algorithm. Both the request and response will be encrypted. The key will be a shared key, whose value is stored in the `backend/server/conf/crypt.json` file. The incoming request and response format will be as follows
+
 ```
 {
     data: [encrypted JSON request or response]
 }
 ```
+
 The caller must send the request in this format, where the actual JSON payload is encrypted using the shared key and then the value of the `data` field is set to this encrypted payload. The response will follow the same scheme. 
 
-Usually the use of this field not required, unless the APIs can't be exposed over an HTTPS channel. 
+Usually the use of this field is not required, unless the APIs can't be exposed over an HTTPS channel. 
 
 ### get
 This field can be set to `true` or `false`. If set to `true` then the API is a GET request API, else it is a POST request API. If this field is omitted, then the API would be a POST request API, by default. The APIs themselves always receive requests in Javascript object format (parsed JSON object), and must always respond in Javascript object format as well, regardless of whether they are GET or POST APIs.
@@ -155,3 +157,27 @@ This is a common scenario where we need to ensure the users are calling backend 
 ```
 
 Here the first API `login` adds in a JWT claim of `id` into the JWT token on successful login. The `updateUser` API declares a `checkClaims` of ID using the field `id`. This then instructs the JWT token manager to enforce, that the signed token's `id` claim must match the value of the `id` field of the JSON request. If this check fails, then reject this request as a security error.
+
+
+### Encrypted JSON Payloads
+#### Requirement
+In this scenario the requirement is that the JSON payload must be encrypted independently of the transport. 
+
+#### Solution
+(1) Set the `encrypted` filed in the API declaration to be `true`. 
+(2) Share the cryptographic key as a shared secret between the server and the API clients.
+
+#### Example
+```
+"/apps/{{app}}/mySecureAPI" : "/apis/updateUser.js?encrypted=true
+```
+
+Since the `encrypted` field is set to `true` this will encrypt the JSON payload using the AES-256 algorithm. Both the request and response will be encrypted. The key will be a shared key, whose value is stored in the `backend/server/conf/crypt.json` file. The incoming request and response format will be as follows
+
+```
+{
+    data: [encrypted JSON request or response]
+}
+```
+
+The caller must send the request in this format, where the actual JSON payload is encrypted using the shared key and then the value of the `data` field is set to this encrypted payload. The response will follow the same scheme. 

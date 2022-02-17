@@ -1,4 +1,4 @@
-On Linux servers running `sudo [monkshu]/secure.sh` may be sufficient to carry out all the steps needed to SSL enable the server via Letsencrupt, assuming the hostname is set up correctly to the fully qualified domain name on the system. If that fails, the manual steps to achieve the same are as follows.
+On Linux servers running `sudo [monkshu]/secure.sh` may be sufficient to carry out all the steps needed to SSL enable the server via Letsencrypt, assuming the hostname is set up correctly to the fully qualified domain name on the system. If that fails, the manual steps to achieve the same are as follows.
 
 1. Get the SSL certificate from [Letsencrypt.org](https://letsencrypt.org) using [Certbot](https://certbot.eff.org/) . Chose my website is running "None of the above" on "[Whatever your OS is]". The direct link for Ubuntu instructions is `https://certbot.eff.org/lets-encrypt/ubuntufocal-other.html`. Follow the instructions to receive and install the SSL certificate on the server.
 

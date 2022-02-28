@@ -7,7 +7,9 @@ Install JDK (not JRE) for your OS. Usually, on Linux, this will be via `sudo apt
 Install Java NPM via `npm install java`. Please follow detailed instructions on this URL for installation help - https://www.npmjs.com/package/java. Java installation requires the build tools for the OS, and JDK to be preinstalled. 
 
 ### Step 3 - Configuring classpath
-Monkshu supports dynamically compiling `.java` files into `.class` files. This is optional. One can either compile the Java API separately or let Monkshu compile them when the Java code is called the first time. The `classpath` for the JVM should be adjusted. To add JAR files or directories to the classpath please modify this file `[monkshu]/backend/server/conf/java.json`. Please DO NOT remove existing classpath entries in this file, simply add to them. The existing entries are required for Monkshu's JVM runtime to work. 
+Monkshu supports dynamically compiling `.java` files into `.class` files. This is optional. One can either compile the Java API separately or let Monkshu compile them when the Java code is called the first time. The `classpath` for the JVM should be adjusted. To add JAR files or directories to the classpath please modify this file `[monkshu]/backend/server/conf/java.json`. 
+
+Please *DO NOT* remove existing classpath entries in this file, simply add to them. The existing entries are required for Monkshu's JVM runtime to work. 
 
 To make it easier to code cross-platform paths, Monkshu can auto-expand the macro `{{{server}}}` to the correct installation path for the server. Please use Unix style path separators i.e. `/` for slashes in this path.
 

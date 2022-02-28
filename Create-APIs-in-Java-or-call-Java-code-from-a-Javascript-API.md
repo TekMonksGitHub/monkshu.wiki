@@ -1,4 +1,4 @@
-## To create an API in Java follow these steps
+## To create an API in Java or call Java code from Javascript follow these steps
 
 ### Step 1
 Install JDK (not JRE) for your OS. Usually, on Linux, this will be via `sudo apt-get install openjdk-8-jdk` on Ubuntu or `su -c "yum install java-1.8.0-openjdk"` on Fedora, Oracle Linux, Red Hat Enterprise Linux, etc. Open JDK 8 or higher is sufficient.

@@ -53,7 +53,7 @@ Expose this API in the API registry of your application using an entry similar t
 
 ### Step 7 - Calling Java code from Javascript API
 
-It is also possible to create a regular Monkshu API and simply call the Java code which contains additional business login from within it. To perform this first create the additional Java code using the template below, and ensure it is added to the class path as per Step 3 above. 
+It is also possible to create a regular Monkshu API and simply call the Java code which contains additional business logic from within it. To perform this first create the additional Java code using the template below, and ensure it is added to the class path as per Step 3 above. 
 
 ```
 package org.monkshu.examples.java;

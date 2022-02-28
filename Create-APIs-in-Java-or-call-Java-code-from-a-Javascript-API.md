@@ -11,9 +11,9 @@ Monkshu supports dynamically compiling `.java` files into `.class` files. This i
 
 Please *DO NOT* remove existing classpath entries in this file, simply add to them. The existing entries are required for Monkshu's JVM runtime to work. 
 
-To make it easier to code cross-platform paths, Monkshu can auto-expand the macro `{{{server}}}` to the correct installation path for the server. Please use Unix style path separators i.e. `/` for slashes in this path.
+To make it easier to code cross-platform paths, Monkshu can auto-expand the macro `{{{server}}}` to the correct installation path for the backend server. Please use Unix style path separators i.e. `/` for slashes in this path.
 
-E.g. `"{{{server}}}/java/monkshu.jar"` will expand to `[monkshu_install_path]/java/monkshu.jar` on all operating systems automatically.
+E.g. `"{{{server}}}/java/monkshu.jar"` will expand to `[monkshu_install_path]/backend/server/java/monkshu.jar` on all operating systems automatically.
 
 * If dynamic compilation is being used, then the directory containing the Java files and any associated JAR files should be added to the server classpath.
 * If the files we compiled externally then the directory containing the `.class` files and any associated JAR files should be added to the server classpath.

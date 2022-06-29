@@ -47,7 +47,7 @@ As below, this will then route on a virtual host basis to the given app, possibl
 ### Option 5
 Alternatively instead of `default_app.json` configure the file to `<your_app>/frontend/apps/<your_app>/conf/httpd.json` to manage routing, using the proxy extension.
 
-A sample configuration is shown below which sets up an SSL-enabled website.
+A sample configuration is shown below which sets up an SSL-enabled website with disk caching turned on.
 
 ```
 {

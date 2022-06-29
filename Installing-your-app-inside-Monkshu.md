@@ -67,4 +67,4 @@ A sample configuration is shown below which sets up an SSL-enabled website.
 
 All of these are redirects and the browser's URL will change. 
 
-Alternatively one can also use the proxy extension in `<monkshu>/frontend/server/httpd.json` to manage routing without changing URLs (transparent routing). 
+Alternatively one can also use the proxy extension in `<monkshu>/frontend/server/httpd.json` to manage routing without changing URLs (transparent routing). See the file `<monkshu>/frontend/server/conf/httpd.readme` for instructions on how to setup transparent routing, if your application needs it.

@@ -18,6 +18,6 @@ npm install bcryptjs sqlite3 mustache
 
 4. Run the basic server using this command `[monkshu_path]/monkshu.sh` or `[monkshu_path]/monkshu.bat`
 
-5. Open this URL in a local web browser, to see Monkshu is now configured and running `http://localhost:8080`
+5. Open this URL in a local web browser, to see Monkshu is now running, but not configured for any app `http://localhost:8080`
 
 6. To stop the server, type `[monkshu_path]/stop.sh` or `[monkshu_path]/stop.bat`

@@ -5,7 +5,7 @@
 
 2. Clone the repository using this command `git clone https://github.com/TekMonksGitHub/monkshu.git`
 
-3. Optionally install bcryptjs and sqlite3 NPMs. SQLite may need development tools installed. 
+3. Optionally install mustahe, bcryptjs and sqlite3 NPMs. SQLite may need development tools installed. 
 ```
 [windows] npm install --global windows-build-tools
 [centos] sudo yum/dnf groupinstall "Development tools" && sudo yum/dnf install python2
@@ -13,7 +13,7 @@
 ```
 And then
 ```
-npm install bcryptjs sqlite3
+npm install bcryptjs sqlite3 mustache
 ```
 
 4. Run the basic server using this command `[monkshu_path]/monkshu.sh` or `[monkshu_path]/monkshu.bat`

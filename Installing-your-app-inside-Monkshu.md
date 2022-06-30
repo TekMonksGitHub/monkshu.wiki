@@ -45,7 +45,7 @@ As below, this will then route on a virtual host basis to the given app, possibl
 ```
 
 ### Option 5
-Alternatively instead of `default_app.json` configure the file to `<your_app>/frontend/apps/<your_app>/conf/httpd.json` to manage routing, using the proxy extension.
+Alternatively instead of `default_app.json` configure the file to `<your_app>/frontend/apps/<your_app>/conf/httpd.json` to manage routing, using the proxy extension. This option allows the server to reroute to your app, without having to modify any files under the Monkshu filesystem tree. So it may be a better option to use for automated deployments.
 
 A sample configuration is shown below which sets up an SSL-enabled website with disk caching turned on.
 

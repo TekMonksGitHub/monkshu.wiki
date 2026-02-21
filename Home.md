@@ -1,11 +1,17 @@
 # Welcome to the Monkshu wiki!
 
-## Basic Installation
+## Technical Reference - Core APIs
+Link is here -> [Technical Reference](https://github.com/TekMonksGitHub/monkshu/wiki/Technical-Quick-Reference-Guide)
+
+## Developer Guide - Quick Development
+Link is here -> [Developer Guide](https://github.com/TekMonksGitHub/monkshu/wiki/Developer-Guide)
+
+## Very Basic Installation (not quite useful)
 1. Install Node.js for your operating system using the instructions found on the [Node.js website](https://nodejs.org). 
 
 2. Clone the repository using this command `git clone https://github.com/TekMonksGitHub/monkshu.git`
 
-3. Optionally install mustahe, bcryptjs and sqlite3 NPMs. SQLite may need development tools installed. 
+3. Optionally install mustache, bcryptjs and sqlite3 NPMs. SQLite may need development tools installed. 
 ```
 [windows] npm install --global windows-build-tools
 [centos] sudo yum/dnf groupinstall "Development tools" && sudo yum/dnf install python2
